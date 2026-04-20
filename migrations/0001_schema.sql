@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS video (
 );
 
 INSERT OR IGNORE INTO meta (key, value) VALUES
-  ('patch',       '15.1'),
+  ('patch',       '16.8'),
   ('title',       'Naafiri Jungle — S16'),
   ('description', 'A focused guide to playing Naafiri in the jungle in Season 16.'),
   ('updated',     '2026-04-20');
