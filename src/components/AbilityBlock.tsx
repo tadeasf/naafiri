@@ -6,11 +6,15 @@ type Props = {
   patch: string;
 };
 
+const toDdragonVersion = (patch: string) =>
+  patch.split('.').length >= 3 ? patch : `${patch}.1`;
+
 const ddragonSpellUrl = (patch: string, slug: string, key: Ability['key']) => {
+  const version = toDdragonVersion(patch);
   if (key === 'P') {
-    return `https://ddragon.leagueoflegends.com/cdn/${patch}/img/passive/${slug}`;
+    return `https://ddragon.leagueoflegends.com/cdn/${version}/img/passive/${slug}`;
   }
-  return `https://ddragon.leagueoflegends.com/cdn/${patch}/img/spell/${slug}`;
+  return `https://ddragon.leagueoflegends.com/cdn/${version}/img/spell/${slug}`;
 };
 
 export const AbilityBlock: FC<Props> = ({ ability, patch }) => (

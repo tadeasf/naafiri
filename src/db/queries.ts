@@ -28,7 +28,7 @@ export const getMeta = async (db: D1Database): Promise<SiteMeta> => {
   const { results } = await db.prepare('SELECT key, value FROM meta').all<MetaRow>();
   const map = new Map(results.map((r) => [r.key, r.value]));
   return {
-    patch: map.get('patch') ?? '15.1',
+    patch: map.get('patch') ?? '16.8',
     title: map.get('title') ?? 'Naafiri Jungle — S16 Guide',
     description: map.get('description') ?? 'A focused Naafiri jungle guide for Season 16.',
     updated: map.get('updated') ?? '',
